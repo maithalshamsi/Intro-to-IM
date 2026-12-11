@@ -7,19 +7,17 @@ void setup() {
 }
 
 void loop() {
-  // Receive LED value from p5
   if (Serial.available() > 0) {
     ledState = Serial.parseInt();
-    digitalWrite(9, ledState);
+    digitalWrite(9, ledState);   // get LED value from p5
   }
 
   // reads the potentiometer and button
   int potValue = analogRead(A2);
   int buttonValue = digitalRead(7);
 
-  // Send values to p5
   Serial.print(potValue);
-  Serial.print(",");
+  Serial.print(",");   // sends values to p5
   Serial.println(buttonValue);
 
   delay(50);
