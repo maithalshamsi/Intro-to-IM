@@ -3,13 +3,13 @@ int ledState = 0;
 void setup() {
   Serial.begin(9600);
   pinMode(7, INPUT);
-  pinMode(9, OUTPUT);
+  pinMode(8, OUTPUT);
 }
 
 void loop() {
   if (Serial.available() > 0) {
     ledState = Serial.parseInt();
-    digitalWrite(9, ledState);   // get LED value from p5
+    digitalWrite(8, ledState);   // get LED value from p5
   }
 
   // reads the potentiometer and button
